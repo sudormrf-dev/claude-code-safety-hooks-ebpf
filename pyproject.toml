@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "claude-code-safety-hooks-ebpf"
+version = "0.1.0"
+description = "eBPF-inspired safety hooks for Claude Code — event interception, policy enforcement, audit trails"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov", "ruff>=0.9", "mypy>=1.9", "bandit[toml]>=1.8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--tb=short"
+
+[tool.coverage.run]
+source = ["src", "patterns"]
+omit = ["tests/*", "examples/*", "benchmarks/*"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "D203", "D213",
+    "COM812", "ISC001",
+    "FBT001", "FBT002",
+    "EM101", "EM102",
+    "TRY003",
+    "ANN401",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*"      = ["S101", "INP001", "PLR2004", "SLF001", "ARG001", "ARG005", "D", "ANN", "TC003", "TC002", "TC001", "S603", "S607", "S108", "EXE002"]
+"examples/*"   = ["S311", "RUF001", "T201", "INP001", "E402", "D", "ANN", "PLR2004", "EXE002", "S108", "PLW0108"]
+"benchmarks/*" = ["S311", "RUF001", "T201", "INP001", "D", "ANN", "PLR2004", "EXE002", "SIM105", "S108"]
+"src/*"        = ["EXE002"]
+"patterns/*"   = ["EXE002", "INP001"]
+
+[tool.mypy]
+strict = true
+python_version = "3.11"
+files = ["src", "patterns", "tests"]
+
+[tool.bandit]
+skips = ["B101", "B310", "B404", "B603", "B607"]

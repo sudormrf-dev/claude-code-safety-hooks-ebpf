@@ -1,0 +1,15 @@
+# claude-code-safety-hooks-ebpf
+
+eBPF-inspired safety hooks for Claude Code operations.
+
+## Modules
+- `src/hooks/events.py` — HookEvent, EventKind, Decision, PolicyResult
+- `src/hooks/policies.py` — PolicyRule, PolicyEngine, default_safety_rules()
+- `src/hooks/registry.py` — HookRegistry (dispatch, on, stats, is_blocked)
+- `patterns/audit_trail.py` — AuditTrail, AuditEntry
+
+## Key design decisions
+- PolicyEngine uses first-match-wins rule ordering (like iptables)
+- HookRegistry separates policy evaluation from handler side-effects
+- AuditTrail is pure in-memory with bounded size; evicts oldest on overflow
+- No kernel eBPF dependency — this is a Python-level hook framework
